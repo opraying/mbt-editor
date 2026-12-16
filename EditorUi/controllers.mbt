@@ -79,16 +79,68 @@ pub fn[Msg, R] rich_editor_view(
     class="w-full max-w-[36rem] self-start rounded-(--radius-card) border border-line bg-elevated p-3 gap-2",
     children=[
       @UiKitReactive.comp_text(
-        "Attributed edit — bold / italic as real spans",
+        "Type Markdown below (native IME) or toggle attributed spans",
         class="text-[12px] font-semibold text-muted",
       ),
+      @Ui.ViewBuilder::make("ui:custom:text_area")
+      .attr("id", id + "-input")
+      .prop_str("value", value)
+      .prop_str("placeholder", "Type Markdown here...")
+      .prop_num("width", 460.0)
+      .prop_num("height", 150.0)
+      .on_ex("input", fn(ev) {
+        on_change(ev.value())
+        None
+      })
+      .to_node(),
       rich_editor_viewport(
         ctrl,
         viewport_width=400.0,
-        viewport_height=120.0,
+        viewport_height=140.0,
         on_change=Some(on_change),
         palette=Some(pal),
         id=id + "-viewport",
+      ),
+    ],
+  )
+}
+
+///|
+/// Editable code surface pairing a native `ui:custom:text_area` with live syntax-highlighted `@EditorView.code_view`.
+pub fn[Msg, R] code_editor_view(
+  value : String,
+  on_change : (String) -> Unit,
+  language~ : String = "moonbit",
+  palette~ : @skin.SemanticPalette? = None,
+  id~ : String = "editor-code-editor",
+) -> @Ui.ViewNode[Msg, R] {
+  let pal = @skin.resolve_palette(palette)
+  @UiKitReactive.comp_col(
+    id~,
+    class="w-full rounded-(--radius-card) border border-line bg-elevated p-3 gap-2",
+    children=[
+      @UiKitReactive.comp_text(
+        "Edit source (" + language + ")",
+        class="text-[12px] font-semibold text-muted",
+      ),
+      @Ui.ViewBuilder::make("ui:custom:text_area")
+      .attr("id", id + "-input")
+      .prop_str("value", value)
+      .prop_str("placeholder", "Edit code here...")
+      .prop_num("width", 520.0)
+      .prop_num("height", 170.0)
+      .on_ex("input", fn(ev) {
+        on_change(ev.value())
+        None
+      })
+      .to_node(),
+      @EditorView.code_view(
+        value,
+        language~,
+        line_height=22.0,
+        viewport_height=180.0,
+        palette=Some(pal),
+        id=id + "-preview",
       ),
     ],
   )

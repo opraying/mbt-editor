@@ -12,6 +12,8 @@ import {
 }
 
 // Values
+pub fn[Msg, R] code_editor_view(String, (String) -> Unit, language? : String, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
+
 pub fn compute_rich_viewport_metrics(@EditorCore.RichEditorController, Double, Double, overscan? : Double) -> RichEditorViewportMetrics
 
 pub fn[Node] editor_plugin() -> @PluginSpec.FeaturePlugin[Node]

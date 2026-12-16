@@ -282,6 +282,17 @@ fn spans_plain_text(
 }
 
 ///|
+fn[Msg, R] md_paragraph(
+  text : String,
+  class~ : String = "text-sm text-label",
+) -> @Ui.ViewNode[Msg, R] {
+  @Ui.ViewBuilder::make(@UiHostCore.NativeKind::Paragraph.tag())
+  .prop_str("text", text)
+  .prop_str("class", class)
+  .text_child(text)
+}
+
+///|
 fn[Msg, R] render_markdown_block_view(
   block : @markdown.Block,
   cjk_spacing : Bool,
@@ -302,11 +313,7 @@ fn[Msg, R] render_markdown_block_view(
         spans_plain_text(spans, cjk_spacing),
         class="text-lg font-semibold text-label",
       )
-    P(spans~, ..) =>
-      @UiKitReactive.comp_text(
-        spans_plain_text(spans, cjk_spacing),
-        class="text-sm text-label",
-      )
+    P(spans~, ..) => md_paragraph(spans_plain_text(spans, cjk_spacing))
     Li(spans~, marker~, depth~, checked~, ..) => {
       let prefix = match checked {
         Some(true) => "[x] "
@@ -318,9 +325,9 @@ fn[Msg, R] render_markdown_block_view(
       .prop_str("class", "w-full gap-1")
       .prop_num("pad_left", indent)
       .children([
-        @UiKitReactive.comp_text(
+        md_paragraph(
           prefix + spans_plain_text(spans, cjk_spacing),
-          class="text-sm text-label",
+          class="text-sm text-label flex-1 min-w-0",
         ),
       ])
     }
@@ -328,7 +335,7 @@ fn[Msg, R] render_markdown_block_view(
       @UiKitReactive.comp_col(
         class="bg-surface border-l-2 border-line rounded-[6px] px-3 py-2",
         children=[
-          @UiKitReactive.comp_text(
+          md_paragraph(
             spans_plain_text(spans, cjk_spacing),
             class="text-sm text-muted",
           ),
