@@ -1,0 +1,6 @@
+import {
+  "opraying/editor/EditorView",
+  "opraying/ui/Ui",
+}
+
+supported_targets = "native+js"

@@ -1,0 +1,22 @@
+// Interactive editor controllers, virtualized viewport, and FeaturePlugin (`native+js`).
+import {
+  "opraying/reactive/Reactive",
+  "opraying/ui/Ui",
+  "opraying/ui-core/UiHostCore",
+  "opraying/ui-kit/UiKit",
+  "opraying/ui-kit/UiKitAuthoring",
+  "opraying/ui-kit/UiKitReactive",
+  "opraying/ui-kit/UiKitSkinCore" @skin,
+  "opraying/ui-kit/UiKitSpec",
+  "opraying/caps-ui/PluginSpec",
+  "opraying/editor/DocCore" @rt_kernel,
+  "opraying/editor/EditorCore" @editor,
+  "opraying/editor/HighlightCore" @highlight,
+  "opraying/editor/EditorView",
+}
+
+import {
+  "opraying/editor/EditorUi",
+} for "test"
+
+supported_targets = "native+js"

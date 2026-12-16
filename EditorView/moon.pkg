@@ -1,0 +1,16 @@
+// Lightweight read-only editor/viewer widgets (`code_view`, `diff_view`, `rich_text_view`, `markdown_document`, `math_formula_view`) (`native+js`).
+import {
+  "opraying/colors/Colors" @color,
+  "opraying/fabric/Fabric" @fabric,
+  "opraying/ui/Ui",
+  "opraying/ui-core/UiHostCore",
+  "opraying/ui-kit/UiKit",
+  "opraying/ui-kit/UiKitReactive",
+  "opraying/ui-kit/UiKitSkinCore" @skin,
+  "opraying/editor/EditorCore" @editor,
+  "opraying/editor/HighlightCore" @highlight,
+  "opraying/editor/MarkdownCore" @markdown,
+  "opraying/editor/RichtextCore" @richtext,
+}
+
+supported_targets = "native+js"

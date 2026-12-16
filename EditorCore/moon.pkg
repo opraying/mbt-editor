@@ -1,0 +1,16 @@
+// Virtualized code & rich-text editor models (`opraying/editor`, `native+js`).
+import {
+  "opraying/reactive/Reactive" @reactive,
+  "opraying/reactive/ReactiveIncr" @incr,
+  "opraying/editor/HighlightCore" @highlight,
+  "opraying/editor/DocCore" @kernel,
+}
+
+import {
+  "opraying/reactive/Reactive" @reactive,
+  "opraying/editor/HighlightCore" @highlight,
+  "opraying/editor/DocCore" @kernel,
+  "opraying/editor/EditorCore" @editor,
+} for "test"
+
+supported_targets = "native+js"

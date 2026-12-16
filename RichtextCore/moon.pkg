@@ -1,0 +1,13 @@
+// Portable rich document model, selection, and TeX math renderer (`native+js`).
+import {
+  "opraying/colors/Colors" @color,
+  "opraying/editor/MarkdownCore" @markdown,
+  "opraying/ui-core/UiCanvas",
+}
+
+import {
+  "opraying/ui-core/UiCanvas",
+  "opraying/editor/RichtextCore" @richtext,
+} for "test"
+
+supported_targets = "native+js"

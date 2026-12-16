@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/editor/EditorUi"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/caps-ui/PluginSpec",
+  "opraying/editor/DocCore",
+  "opraying/editor/EditorCore",
+  "opraying/reactive/Reactive",
+  "opraying/ui-kit/UiKitSkinCore",
+  "opraying/ui/Ui",
+}
+
+// Values
+pub fn compute_rich_viewport_metrics(@EditorCore.RichEditorController, Double, Double, overscan? : Double) -> RichEditorViewportMetrics
+
+pub fn[Node] editor_plugin() -> @PluginSpec.FeaturePlugin[Node]
+
+pub fn[Msg, R] rich_editor_view(String, (String) -> Unit, on_undo? : (() -> Unit)?, on_redo? : (() -> Unit)?, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn[Msg, R] rich_editor_viewport(@EditorCore.RichEditorController, scroll_top? : @Reactive.Signal[Double]?, viewport_width? : Double, viewport_height? : Double, on_change? : ((String) -> Unit)?, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+// Errors
+
+// Types and methods
+pub struct CodeEditorController {
+  buffer : @EditorCore.TextBuffer
+  display : @EditorCore.DisplayMap
+  selections : @EditorCore.SelectionSet
+}
+pub fn CodeEditorController::backspace(Self) -> Unit
+pub fn CodeEditorController::from_string(String, language? : String, wrap_cols? : Int32?) -> Self
+pub fn CodeEditorController::insert(Self, String) -> Unit
+pub fn CodeEditorController::redo(Self) -> Bool
+pub fn CodeEditorController::text(Self) -> String
+pub fn CodeEditorController::toggle_fold(Self, Int32, Int32) -> Bool
+pub fn CodeEditorController::undo(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RichBlockViewModel {
+  index : Int32
+  kind : String
+  heading_level : Int32
+  start_pos : Int32
+  end_pos : Int32
+  y : Double
+  height : Double
+  spans : Array[RichSpanRun]
+}
+
+pub struct RichEditorController {
+  mut state : @DocCore.EditorState
+}
+pub fn RichEditorController::from_markdown(String) -> Self
+pub fn RichEditorController::insert_text(Self, String) -> Bool
+pub fn RichEditorController::redo(Self) -> Bool
+pub fn RichEditorController::to_markdown(Self) -> String
+pub fn RichEditorController::undo(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RichEditorViewportMetrics {
+  total_height : Double
+  visible_start : Int32
+  visible_end : Int32
+  caret_rect : @EditorCore.CaretRect?
+  selection_rects : Array[@EditorCore.CaretRect]
+  composing : Bool
+  preedit_text : String
+  surrounding_range : (Int32, Int32, String)
+  blocks : Array[RichBlockViewModel]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RichSpanRun {
+  text : String
+  bold : Bool
+  italic : Bool
+  code : Bool
+  link : String?
+}
+
+// Type aliases
+
+// Traits

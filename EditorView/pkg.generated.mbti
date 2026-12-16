@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "opraying/editor/EditorView"
+
+import {
+  "moonbitlang/core/debug",
+  "opraying/editor/RichtextCore",
+  "opraying/ui-kit/UiKitBehaviors",
+  "opraying/ui-kit/UiKitSkinCore",
+  "opraying/ui/Ui",
+}
+
+// Values
+pub fn[Msg, R] code_view(String, language? : String, line_height? : Double, viewport_height? : Double, highlight_line? : Int32?, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn[Msg, R] diff_view(String, String, context_lines? : Int32, palette? : @UiKitSkinCore.SemanticPalette?, dark? : Bool, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn highlight_code_lines(Array[String], language? : String, budget_ms? : Double) -> Array[Array[CodeToken]]
+
+pub fn[Msg, R] markdown_document(String, streaming? : Bool, cjk_spacing? : Bool, class? : String, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn[Msg, R] math_formula_view(String, font_size? : Double, display? : Bool, color? : UInt32?, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn rich_selected_markdown(String, @RichtextCore.ReportedSelection, format? : @RichtextCore.TextSelectionFormat) -> String
+
+pub fn[Msg, R] rich_text_view(String, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
+
+pub fn tokenize_code_line(String) -> Array[CodeToken]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CodeToken {
+  text : String
+  tone : @UiKitBehaviors.CodeTone
+}
+
+// Type aliases
+
+// Traits

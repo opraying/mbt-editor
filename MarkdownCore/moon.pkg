@@ -1,0 +1,9 @@
+// Portable Markdown subset for `opraying/editor` (`native+js`).
+supported_targets = "native+js"
+
+import {
+}
+
+import {
+  "opraying/editor/MarkdownCore" @markdown,
+} for "test"

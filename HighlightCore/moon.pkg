@@ -1,0 +1,10 @@
+// Portable multi-language incremental lexer (`opraying/editor`, `native+js`).
+import {
+  "opraying/colors/Colors" @color,
+}
+
+import {
+  "opraying/editor/HighlightCore" @highlight,
+} for "test"
+
+supported_targets = "native+js"
