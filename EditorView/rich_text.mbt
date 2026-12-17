@@ -65,6 +65,35 @@ pub fn rich_selected_markdown(
 }
 
 ///|
+fn split_inline_wrap_tokens(s : String) -> Array[String] {
+  if !s.contains(" ") {
+    return [s]
+  }
+  let out : Array[String] = []
+  let mut cur = StringBuilder()
+  let mut started = false
+  for ch in s {
+    if ch == ' ' {
+      if started {
+        cur.write_char(ch)
+        out.push(cur.to_string())
+        cur = StringBuilder()
+        started = false
+      } else {
+        out.push(" ")
+      }
+    } else {
+      cur.write_char(ch)
+      started = true
+    }
+  }
+  if started {
+    out.push(cur.to_string())
+  }
+  out
+}
+
+///|
 fn[Msg, R] rich_inline_walk(
   items : Array[@richtext.RichInline],
   pal : @skin.SemanticPalette,
@@ -83,7 +112,11 @@ fn[Msg, R] rich_inline_walk(
         if em {
           cls = cls + " italic"
         }
-        out.push(@UiKitReactive.comp_text(t, class=cls, color=Some(pal.label)))
+        for tok in split_inline_wrap_tokens(t) {
+          out.push(
+            @UiKitReactive.comp_text(tok, class=cls, color=Some(pal.label)),
+          )
+        }
       }
       Code(t) =>
         out.push(
@@ -201,6 +234,15 @@ pub fn[Msg, R] rich_text_view(
 }
 
 ///|
+fn is_dark_hex(hex : UInt32) -> Bool {
+  let rgb = if hex <= 0xFFFFFFU { hex } else { hex & 0xFFFFFFU }
+  let r = (rgb >> 16) & 0xFFU
+  let g = (rgb >> 8) & 0xFFU
+  let b = rgb & 0xFFU
+  r * 299U + g * 587U + b * 114U < 128000U
+}
+
+///|
 /// Unified code diff viewer powered by `EditorCore`'s `DiffModel`.
 pub fn[Msg, R] diff_view(
   old_source : String,
@@ -211,15 +253,16 @@ pub fn[Msg, R] diff_view(
   id~ : String = "editor-diff-view",
 ) -> @Ui.ViewNode[Msg, R] {
   let pal = @skin.resolve_palette(palette)
+  let effective_dark = dark || is_dark_hex(pal.canvas)
   let model = @editor.DiffModel::compute(old_source, new_source, context_lines~)
   let urows = model.unified_rows()
   let row_nodes : Array[@Ui.ViewNode[Msg, R]] = []
   for r in urows {
     let (prefix, bg_hex, fg_hex) = match r.kind {
       @editor.Added =>
-        ("+", if dark { 0x064e3bU } else { 0xdcfce7U }, pal.success)
+        ("+", if effective_dark { 0x064e3bU } else { 0xdcfce7U }, pal.success)
       @editor.Deleted =>
-        ("-", if dark { 0x7f1d1dU } else { 0xfee2e2U }, pal.danger)
+        ("-", if effective_dark { 0x7f1d1dU } else { 0xfee2e2U }, pal.danger)
       @editor.HunkHeader => (" ", pal.raised, pal.accent)
       @editor.Equal | @editor.Spacer => (" ", pal.canvas, pal.label)
     }
@@ -257,7 +300,7 @@ pub fn[Msg, R] diff_view(
   }
   @UiKitReactive.comp_col(
     id~,
-    class="w-full rounded-lg overflow-hidden",
+    class="w-full rounded-lg border border-line overflow-hidden",
     bg=Some(pal.canvas),
     children=row_nodes,
   )

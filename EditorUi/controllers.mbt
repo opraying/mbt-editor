@@ -84,10 +84,10 @@ pub fn[Msg, R] rich_editor_view(
       ),
       @Ui.ViewBuilder::make("ui:custom:text_area")
       .attr("id", id + "-input")
+      .prop_str("class", "w-full")
       .prop_str("value", value)
       .prop_str("placeholder", "Type Markdown here...")
-      .prop_num("width", 460.0)
-      .prop_num("height", 150.0)
+      .prop_num("height", 108.0)
       .on_ex("input", fn(ev) {
         on_change(ev.value())
         None

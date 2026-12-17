@@ -120,11 +120,40 @@ pub fn compute_rich_viewport_metrics(
 }
 
 ///|
-fn[Msg, R] render_span_node(
+fn split_inline_wrap_tokens(s : String) -> Array[String] {
+  if !s.contains(" ") {
+    return [s]
+  }
+  let out : Array[String] = []
+  let mut cur = StringBuilder()
+  let mut started = false
+  for ch in s {
+    if ch == ' ' {
+      if started {
+        cur.write_char(ch)
+        out.push(cur.to_string())
+        cur = StringBuilder()
+        started = false
+      } else {
+        out.push(" ")
+      }
+    } else {
+      cur.write_char(ch)
+      started = true
+    }
+  }
+  if started {
+    out.push(cur.to_string())
+  }
+  out
+}
+
+///|
+fn[Msg, R] render_span_nodes(
   span : RichSpanRun,
   heading_level : Int32,
   pal : @skin.SemanticPalette,
-) -> @Ui.ViewNode[Msg, R] {
+) -> Array[@Ui.ViewNode[Msg, R]] {
   let base_cls = match heading_level {
     1 => "text-xl"
     2 => "text-lg"
@@ -147,12 +176,19 @@ fn[Msg, R] render_span_node(
   } else {
     pal.label
   }
-  @UiKitReactive.comp_text(
-    span.text,
-    class=cls,
-    color=Some(fg),
-    bg=if span.code { Some(pal.surface) } else { None },
-  )
+  let tokens = if span.code {
+    [span.text]
+  } else {
+    split_inline_wrap_tokens(span.text)
+  }
+  tokens.map(fn(tok) {
+    @UiKitReactive.comp_text(
+      tok,
+      class=cls,
+      color=Some(fg),
+      bg=if span.code { Some(pal.surface) } else { None },
+    )
+  })
 }
 
 ///|
@@ -185,11 +221,12 @@ pub fn[Msg, R] rich_editor_viewport(
       id="\{id}-toolbar",
       class="w-full items-center justify-between gap-2",
       children=[
-        @UiKitReactive.comp_row(class="gap-1 items-center", children=[
+        @UiKitReactive.comp_row(class="gap-1.5 items-center", children=[
           @UiKit.button(
             "B",
             size="sm",
-            variant="ghost",
+            variant="outline",
+            label_class="font-bold",
             on_press_cb=fn() {
               ignore(controller.toggle_mark("strong"))
               notify()
@@ -199,7 +236,8 @@ pub fn[Msg, R] rich_editor_viewport(
           @UiKit.button(
             "I",
             size="sm",
-            variant="ghost",
+            variant="outline",
+            label_class="italic",
             on_press_cb=fn() {
               ignore(controller.toggle_mark("em"))
               notify()
@@ -209,7 +247,8 @@ pub fn[Msg, R] rich_editor_viewport(
           @UiKit.button(
             "` `",
             size="sm",
-            variant="ghost",
+            variant="outline",
+            label_class="font-mono",
             on_press_cb=fn() {
               ignore(controller.toggle_mark("code"))
               notify()
@@ -219,7 +258,8 @@ pub fn[Msg, R] rich_editor_viewport(
           @UiKit.button(
             "H1",
             size="sm",
-            variant="ghost",
+            variant="outline",
+            label_class="font-semibold",
             on_press_cb=fn() {
               ignore(
                 controller.set_block(
@@ -234,11 +274,11 @@ pub fn[Msg, R] rich_editor_viewport(
             testid="\{id}-h1",
           ),
         ]),
-        @UiKitReactive.comp_row(class="gap-1 items-center", children=[
+        @UiKitReactive.comp_row(class="gap-1.5 items-center", children=[
           @UiKit.button(
             "Undo",
             size="sm",
-            variant="ghost",
+            variant="outline",
             on_press_cb=fn() {
               ignore(controller.undo())
               notify()
@@ -248,7 +288,7 @@ pub fn[Msg, R] rich_editor_viewport(
           @UiKit.button(
             "Redo",
             size="sm",
-            variant="ghost",
+            variant="outline",
             on_press_cb=fn() {
               ignore(controller.redo())
               notify()
@@ -267,7 +307,7 @@ pub fn[Msg, R] rich_editor_viewport(
       )
       let block_nodes : Array[@Ui.ViewNode[Msg, R]] = []
       for blk in metrics.blocks {
-        let span_nodes = if blk.spans.is_empty() {
+        let span_nodes : Array[@Ui.ViewNode[Msg, R]] = if blk.spans.is_empty() {
           [
             @UiKitReactive.comp_text(
               " ",
@@ -276,7 +316,13 @@ pub fn[Msg, R] rich_editor_viewport(
             ),
           ]
         } else {
-          blk.spans.map(fn(sp) { render_span_node(sp, blk.heading_level, pal) })
+          let nodes : Array[@Ui.ViewNode[Msg, R]] = []
+          for sp in blk.spans {
+            for node in render_span_nodes(sp, blk.heading_level, pal) {
+              nodes.push(node)
+            }
+          }
+          nodes
         }
         let blk_row = @UiKitReactive.comp_pressable(
           id="\{id}-blk-\{blk.index}",
@@ -316,7 +362,7 @@ pub fn[Msg, R] rich_editor_viewport(
         .prop_bool("vertical", true)
         .prop_str(
           "class",
-          "w-full rounded-lg p-2 gap-1 " +
+          "w-full rounded-lg border border-line p-2 gap-1 " +
           @UiKitReactive.bg_class(Some(pal.canvas)),
         )
         .prop_num("height", viewport_height)
@@ -341,7 +387,7 @@ pub fn[Msg, R] rich_editor_viewport(
     })
     @UiKitReactive.comp_col(
       id~,
-      class="w-full rounded-xl p-3 gap-2",
+      class="w-full min-w-[340] rounded-xl border border-line p-3 gap-2",
       bg=Some(pal.panel),
       children=[toolbar, scroller],
     )

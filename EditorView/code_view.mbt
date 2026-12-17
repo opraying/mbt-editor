@@ -174,7 +174,7 @@ pub fn[Msg, R] code_view(
                 color=Some(pal.muted),
               ),
               @UiKitReactive.comp_row(
-                class="flex-1 items-center",
+                class="flex-1 min-w-0 items-center",
                 children=tok_views,
               ),
             ],
