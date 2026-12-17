@@ -1,5 +1,8 @@
 /AGENTS.public.md
 /cmd/
+/examples/
 /npm/
 /scratchpad
 /.git
+/.github/
+/lefthook.yml

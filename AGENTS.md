@@ -14,7 +14,7 @@ Module `opraying/editor` (`supported_targets = "native+js"`): zero-OS-FFI docume
 | `EditorView/`     | Read-only views (`code_view`, `diff_view`, `rich_text_view`, `markdown_document`, `math_formula_view`) |
 | `EditorUi/`       | Interactive `RichEditorController`/`CodeEditorController`, `rich_editor_viewport`, and `editor_plugin()` |
 | `cmd/codegen/`    | Dev-only TS/JSX/Effect/Skill codegen & GuestUi verifier (excluded via `/cmd/`)          |
-| `cmd/playground/` | Dev-only standalone demo app (excluded via `/cmd/`)                                    |
+| `examples/playground/` | Dev-only standalone demo app (excluded via `/examples/`)                                 |
 | `scripts/`        | `ci.sh` check and test runner for `native` and `js`                                    |
 
 ## Invariants
