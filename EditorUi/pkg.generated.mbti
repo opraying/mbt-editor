@@ -8,6 +8,7 @@ import {
   "opraying/editor/EditorCore",
   "opraying/reactive/Reactive",
   "opraying/ui-kit/UiKitSkinCore",
+  "opraying/ui-kit/UiKitSpec",
   "opraying/ui/Ui",
 }
 
@@ -15,6 +16,8 @@ import {
 pub fn[Msg, R] code_editor_view(String, (String) -> Unit, language? : String, palette? : @UiKitSkinCore.SemanticPalette?, id? : String) -> @Ui.ViewNode[Msg, R]
 
 pub fn compute_rich_viewport_metrics(@EditorCore.RichEditorController, Double, Double, overscan? : Double) -> RichEditorViewportMetrics
+
+pub fn editor_component_specs() -> Array[@UiKitSpec.ComponentSpec]
 
 pub fn[Node] editor_plugin() -> @PluginSpec.FeaturePlugin[Node]
 

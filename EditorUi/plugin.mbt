@@ -186,19 +186,33 @@ fn editor_rich_editor_def() -> @UiKitAuthoring.ComponentDef[
 }
 
 ///|
+fn editor_component_defs() -> Array[
+  @UiKitAuthoring.ComponentDef[@UiKitAuthoring.BagProps],
+] {
+  [
+    editor_code_view_def(),
+    editor_diff_view_def(),
+    editor_rich_text_def(),
+    editor_markdown_document_def(),
+    editor_math_formula_def(),
+    editor_rich_editor_def(),
+  ]
+}
+
+///|
+/// The `ComponentSpec`s of every `editor:*` component `editor_plugin` installs:
+/// the input for TS / effect binding codegen
+/// (`UiKitCodegen::generate_ts_jsx_ui_for_specs`).
+pub fn editor_component_specs() -> Array[@UiKitSpec.ComponentSpec] {
+  editor_component_defs().map(fn(d) { d.spec() })
+}
+
+///|
 /// Self-contained zero-host `FeaturePlugin` exporting `editor:*` view and editor components.
 pub fn[Node] editor_plugin() -> @PluginSpec.FeaturePlugin[Node] {
   @PluginSpec.FeaturePlugin::new(name="opraying-editor", version="0.1.0", kit_defs=[
     fn(reg) {
-      for
-        d in [
-          editor_code_view_def(),
-          editor_diff_view_def(),
-          editor_rich_text_def(),
-          editor_markdown_document_def(),
-          editor_math_formula_def(),
-          editor_rich_editor_def(),
-        ] {
+      for d in editor_component_defs() {
         match reg.add(d) {
           Ok(_) => ()
           Err(e) => return Err(e)
