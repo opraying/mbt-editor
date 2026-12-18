@@ -3,3 +3,5 @@ _build/
 target/
 scratchpad/
 moon.work
+.direnv/
+.DS_Store
